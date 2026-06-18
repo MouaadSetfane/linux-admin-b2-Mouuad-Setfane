@@ -1,14 +1,15 @@
 [Unit]
-Description=Service de Surveillance des Echecs d'Authentification
-After=network.target
+Description=Service de Surveillance Custom Logwatcher
+After=network.target syslog.target
 
 [Service]
 Type=simple
 ExecStart=/usr/local/bin/logwatcher.sh
-Restart=always
-RestartSec=5
+Restart=on-failure
+RestartSec=10s
 StandardOutput=journal
 StandardError=journal
+SyslogIdentifier=logwatcher
 
 [Install]
 WantedBy=multi-user.target
