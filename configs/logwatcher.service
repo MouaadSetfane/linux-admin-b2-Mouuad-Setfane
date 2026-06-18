@@ -1,0 +1,14 @@
+[Unit]
+Description=Service de Surveillance des Echecs d'Authentification
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/logwatcher.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
